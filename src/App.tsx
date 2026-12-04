@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -8,9 +8,11 @@ import {
   PhoneCall,
   Search,
   Shirt,
+  SlidersHorizontal,
   Sparkles,
   X,
 } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
 
 type Product = {
   id: string;
@@ -26,7 +28,8 @@ type Product = {
   sort_order: number;
 };
 
-const products: Product[] = [
+// Respaldo: se muestra si Supabase no está configurado o falla.
+const fallbackProducts: Product[] = [
   {
     id: 'fallback-1',
     name: 'Remeras clásicas',
@@ -167,12 +170,32 @@ function ProductArtwork({ product }: { product: Product }) {
 }
 
 function App() {
+  const [products, setProducts] = useState<Product[]>(fallbackProducts);
+  const [isLoading, setIsLoading] = useState(Boolean(supabase));
   const [activeCategory, setActiveCategory] = useState('Todos');
   const [search, setSearch] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [contactProduct, setContactProduct] = useState<Product | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    async function loadProducts() {
+      if (!supabase) return;
+
+      const { data, error } = await supabase
+        .from('catalog_products')
+        .select('id, name, category, description, details, sizes, colors, badge, image_url, image_urls, sort_order')
+        .order('sort_order', { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        setProducts(data as Product[]);
+      }
+      setIsLoading(false);
+    }
+
+    void loadProducts();
+  }, []);
 
   const categories = ['Todos', ...Array.from(new Set(products.map((product) => product.category)))];
   const visibleProducts = useMemo(() => {
@@ -183,7 +206,7 @@ function App() {
       const matchesSearch = !normalizedSearch || `${product.name} ${product.category} ${product.description} ${product.colors.join(' ')}`.toLowerCase().includes(normalizedSearch);
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, search]);
+  }, [activeCategory, products, search]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -228,7 +251,7 @@ function App() {
           <div className="section-heading"><div><span className="section-label">Catálogo</span><h2>Productos</h2></div><p>Elegí un producto para ver sus colores y detalles.</p></div>
           <div className="catalog-toolbar"><div className="category-tabs">{categories.map((category) => <button key={category} className={activeCategory === category ? 'category-tab active' : 'category-tab'} onClick={() => setActiveCategory(category)}>{category}</button>)}</div><label className="search-box"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar producto o color" aria-label="Buscar producto o color" /></label></div>
 
-          {visibleProducts.length > 0 ? <div className="product-grid">{visibleProducts.map((product) => <article className="product-card" key={product.id}><button className="product-image-wrap" onClick={() => setSelectedProduct(product)} aria-label={`Ver ${product.name}`}>{product.badge && <span className="product-badge">{product.badge}</span>}<ProductArtwork product={product} /></button><div className="product-info"><span className="product-category">{product.category}</span><h3>{product.name}</h3><p>{product.description}</p><span className="product-colors">{product.colors.join(' · ')}</span><div className="product-actions"><button className="product-link" onClick={() => setSelectedProduct(product)}>Más información <ChevronRight size={14} /></button><button className="product-consult" onClick={() => openContact(product)}>Consultar</button></div></div></article>)}</div> : <div className="catalog-empty"><Search size={22} /><p>No encontramos productos con esa búsqueda.</p><button onClick={() => { setSearch(''); setActiveCategory('Todos'); }}>Ver todos</button></div>}
+          {isLoading ? <div className="catalog-empty"><SlidersHorizontal size={22} /><p>Preparando los productos...</p></div> : visibleProducts.length > 0 ? <div className="product-grid">{visibleProducts.map((product) => <article className="product-card" key={product.id}><button className="product-image-wrap" onClick={() => setSelectedProduct(product)} aria-label={`Ver ${product.name}`}>{product.badge && <span className="product-badge">{product.badge}</span>}<ProductArtwork product={product} /></button><div className="product-info"><span className="product-category">{product.category}</span><h3>{product.name}</h3><p>{product.description}</p><span className="product-colors">{product.colors.join(' · ')}</span><div className="product-actions"><button className="product-link" onClick={() => setSelectedProduct(product)}>Más información <ChevronRight size={14} /></button><button className="product-consult" onClick={() => openContact(product)}>Consultar</button></div></div></article>)}</div> : <div className="catalog-empty"><Search size={22} /><p>No encontramos productos con esa búsqueda.</p><button onClick={() => { setSearch(''); setActiveCategory('Todos'); }}>Ver todos</button></div>}
           <div className="catalog-footer"><span><Sparkles size={14} /> Colección disponible</span><span>{visibleProducts.length} productos</span></div>
         </section>
 
