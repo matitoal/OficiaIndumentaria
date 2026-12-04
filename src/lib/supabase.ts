@@ -1,9 +1,18 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
 
-export const supabase =
-  supabaseUrl && supabaseAnonKey
-    ? createClient(supabaseUrl, supabaseAnonKey)
-    : null;
+function createSafeClient(): SupabaseClient | null {
+  if (!supabaseUrl || !supabaseAnonKey) return null;
+
+  try {
+    return createClient(supabaseUrl, supabaseAnonKey);
+  } catch (error) {
+    // Una URL o clave mal cargada no debe romper la página: se usa el catálogo de respaldo.
+    console.error('Supabase mal configurado, se usa el catálogo local.', error);
+    return null;
+  }
+}
+
+export const supabase = createSafeClient();

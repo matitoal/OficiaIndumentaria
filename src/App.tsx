@@ -183,15 +183,35 @@ function App() {
     async function loadProducts() {
       if (!supabase) return;
 
-      const { data, error } = await supabase
-        .from('catalog_products')
-        .select('id, name, category, description, details, sizes, colors, badge, image_url, image_urls, sort_order')
-        .order('sort_order', { ascending: true });
+      try {
+        const { data, error } = await supabase
+          .from('catalog_products')
+          .select('id, name, category, description, details, sizes, colors, badge, image_url, image_urls, sort_order')
+          .order('sort_order', { ascending: true });
 
-      if (!error && data && data.length > 0) {
-        setProducts(data as Product[]);
+        if (!error && data && data.length > 0) {
+          // Si falta algún dato en Supabase se completa con valores vacíos para no romper la página.
+          setProducts(
+            (data as Partial<Product>[]).map((row) => ({
+              id: String(row.id),
+              name: row.name ?? '',
+              category: row.category ?? 'Otros',
+              description: row.description ?? '',
+              details: row.details ?? [],
+              sizes: row.sizes ?? [],
+              colors: row.colors ?? [],
+              badge: row.badge ?? null,
+              image_url: row.image_url ?? null,
+              image_urls: row.image_urls ?? [],
+              sort_order: row.sort_order ?? 0,
+            })),
+          );
+        }
+      } catch (error) {
+        console.error('No se pudo cargar el catálogo, se usa el local.', error);
+      } finally {
+        setIsLoading(false);
       }
-      setIsLoading(false);
     }
 
     void loadProducts();
