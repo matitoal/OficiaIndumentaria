@@ -38,7 +38,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .main-nav button, .link-button { padding: 7px 0; border: 0; background: transparent; color: var(--ink-800); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .main-nav button:hover, .link-button:hover { color: var(--olive-700); }
 .header-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-.header-cta { padding: 11px 15px; background: #facc15; color: var(--ink-950); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.header-cta { padding: 11px 15px; background: var(--olive-700); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .header-cta:hover, .button:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(32, 39, 28, .15); }
 .menu-toggle { display: none; padding: 5px; border: 0; background: transparent; color: var(--ink-950); }
 
