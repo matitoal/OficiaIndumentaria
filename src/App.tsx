@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { fallbackProducts } from '@/data/fallbackProducts';
-import { getWhatsappHref, instagramHandle, instagramHref, phoneHref, phoneNumber } from '@/lib/contact';
+import { getWhatsappHref, type ContactTopic, instagramHandle, instagramHref, phoneHref, phoneNumber } from '@/lib/contact';
 import { normalizeText } from '@/lib/products';
 import type { Product } from '@/types';
 import { ProductCard, ProductSkeleton } from '@/components/ProductCard';
@@ -33,6 +33,7 @@ function App() {
   const [search, setSearch] = useState(() => readFiltersFromUrl().search);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [contactProduct, setContactProduct] = useState<Product | null>(null);
+  const [contactTopic, setContactTopic] = useState<ContactTopic>('general');
   const [contactOpen, setContactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -123,9 +124,10 @@ function App() {
     setMenuOpen(false);
   };
 
-  const openContact = (product?: Product) => {
+  const openContact = (product?: Product, topic: ContactTopic = 'general') => {
     setSelectedProduct(null);
     setContactProduct(product ?? null);
+    setContactTopic(topic);
     setContactOpen(true);
   };
 
@@ -192,7 +194,7 @@ function App() {
           <div><span className="section-label">Personalización</span><h2>Tu logo en cada prenda.</h2></div>
           <div className="logo-strip-copy">
             <p>Podemos colocar el logotipo de tu empresa en remeras, buzos, camperas, delantales y más, para que tu equipo se vea unificado y profesional.</p>
-            <button className="button button-dark" onClick={() => openContact()}>Consultar por mi logo <ArrowUpRight size={16} /></button>
+            <button className="button button-dark" onClick={() => openContact(undefined, 'logo')}>Consultar por mi logo <ArrowUpRight size={16} /></button>
           </div>
         </section>
 
@@ -214,7 +216,7 @@ function App() {
       </footer>
 
       {selectedProduct && <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} onConsult={openContact} />}
-      {contactOpen && <ContactModal product={contactProduct} onClose={() => setContactOpen(false)} />}
+      {contactOpen && <ContactModal product={contactProduct} topic={contactTopic} onClose={() => setContactOpen(false)} />}
     </div>
   );
 }

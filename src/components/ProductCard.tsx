@@ -1,6 +1,5 @@
 import { ChevronRight } from 'lucide-react';
 import type { Product } from '@/types';
-import { formatList, isConsult } from '@/lib/products';
 import { ProductArtwork } from './ProductArtwork';
 
 type Props = {
@@ -19,8 +18,6 @@ export function ProductCard({ product, onOpen, onConsult }: Props) {
       <div className="product-info">
         <span className="product-category">{product.category}</span>
         <h3>{product.name}</h3>
-        <p>{product.description}</p>
-        <span className="product-colors">{isConsult(product.colors) ? 'Colores según pedido' : formatList(product.colors)}</span>
         <div className="product-actions">
           <button className="product-link" aria-haspopup="dialog" aria-label={`Más información sobre ${product.name}`}>Más información <ChevronRight size={14} /></button>
           <button className="product-consult" onClick={(event) => { event.stopPropagation(); onConsult(product); }}>Consultar</button>
