@@ -21,3 +21,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Caché local de la barra de estado de Claude Code
+.claude/usage-cache.json
