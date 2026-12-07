@@ -143,7 +143,7 @@ h1 em, h2 em { color: var(--olive-700); font-style: italic; }
 .modal-content h2, .contact-modal h2 { margin-top: 9px; font-size: clamp(36px, 4vw, 54px); line-height: 1.04; }
 .modal-content .product-category { font-size: 14px; }
 .modal-content > p { margin-top: 15px; color: #747b70; font-size: 14px; line-height: 1.65; }
-.modal-rule { height: 1px; margin: 22px 0 17px; background: var(--line); }
+.modal-rule { height: 1px; margin: 12px 0 10px; background: var(--line); }
 .detail-list { display: grid; gap: 8px; color: var(--ink-800); font-size: 13px; }
 .detail-list span { display: flex; align-items: center; gap: 8px; }
 .detail-list svg { color: var(--olive-700); }
@@ -151,7 +151,7 @@ h1 em, h2 em { color: var(--olive-700); font-style: italic; }
 .modal-meta small, .modal-meta strong { display: block; }
 .modal-meta small { color: #858c80; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
 .modal-meta strong { margin-top: 5px; font-size: 13px; line-height: 1.45; }
-.modal-button { width: 100%; margin-top: 27px; font-size: 12px; }
+.modal-button { width: 100%; margin-top: 14px; font-size: 12px; }
 .contact-modal { width: min(450px, 100%); position: relative; padding: 38px 35px 31px; background: var(--sand-50); box-shadow: 0 20px 60px rgba(0, 0, 0, .22); animation: rise-in .2s ease; }
 .contact-modal-icon { margin-bottom: 22px; color: var(--olive-700); }
 .contact-selected { margin-top: 17px; color: var(--olive-700); font-size: 12px; }
