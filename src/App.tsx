@@ -205,8 +205,8 @@ function ProductCarousel({ product }: { product: Product }) {
       </div>
       {images.length > 1 && (
         <>
-          <button className="carousel-arrow prev" onClick={() => go(-1)} aria-label="Foto anterior"><ChevronLeft size={20} /></button>
-          <button className="carousel-arrow next" onClick={() => go(1)} aria-label="Foto siguiente"><ChevronRight size={20} /></button>
+          <button className="carousel-arrow prev" onClick={() => go(-1)} aria-label="Foto anterior"><ChevronLeft size={26} /></button>
+          <button className="carousel-arrow next" onClick={() => go(1)} aria-label="Foto siguiente"><ChevronRight size={26} /></button>
           <div className="carousel-dots">
             {images.map((image, i) => (
               <button key={image} className={i === index ? 'carousel-dot active' : 'carousel-dot'} onClick={() => setIndex(i)} aria-label={`Ver foto ${i + 1}`} />
@@ -226,8 +226,8 @@ function ProductCarousel({ product }: { product: Product }) {
           />
           {images.length > 1 && (
             <>
-              <button className="carousel-arrow prev" onClick={(event) => { event.stopPropagation(); go(-1); }} aria-label="Foto anterior"><ChevronLeft size={20} /></button>
-              <button className="carousel-arrow next" onClick={(event) => { event.stopPropagation(); go(1); }} aria-label="Foto siguiente"><ChevronRight size={20} /></button>
+              <button className="carousel-arrow prev" onClick={(event) => { event.stopPropagation(); go(-1); }} aria-label="Foto anterior"><ChevronLeft size={26} /></button>
+              <button className="carousel-arrow next" onClick={(event) => { event.stopPropagation(); go(1); }} aria-label="Foto siguiente"><ChevronRight size={26} /></button>
             </>
           )}
         </div>,
@@ -314,7 +314,7 @@ function App() {
 
   return (
     <div className="site-shell">
-      <div className="topline"><span>Indumentaria profesional</span><span>Consultas: {phoneNumber}</span></div>
+      <div className="topline"><span>Necochea · Tandil</span><span>Consultas: {phoneNumber}</span></div>
 
       <header className="site-header">
         <button className="brand" onClick={() => scrollTo('inicio')} aria-label="Volver al inicio">
@@ -353,7 +353,7 @@ function App() {
         <section className="contact-section section-pad" id="contacto"><div className="contact-card"><div><span className="section-label">Contacto</span><h2>¿Querés hacer una consulta?</h2></div><div className="contact-action"><p>Consultá por talles, colores, precios y disponibilidad.</p><a className="contact-phone" href={phoneHref}><PhoneCall size={19} /><strong>{phoneNumber}</strong></a><a className="button button-dark" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Escribir por WhatsApp</a></div></div></section>
       </main>
 
-      <footer className="site-footer section-pad"><div className="footer-brand"><img src="/images/Emblema_vintage_OFICIA_en_verde_oliva.png" alt="OFICIA" /><div><strong>OFICIA</strong><span>Indumentaria profesional</span></div></div><span className="footer-phone">{phoneNumber}</span><a className="footer-top" href="#inicio" aria-label="Volver arriba"><ArrowUpRight size={16} /></a></footer>
+      <footer className="site-footer section-pad"><div className="footer-brand"><img src="/images/Emblema_vintage_OFICIA_en_verde_oliva.png" alt="OFICIA" /><div><strong>OFICIA</strong><span>Indumentaria profesional</span><span>Necochea · Tandil</span></div></div></footer>
 
       {selectedProduct && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedProduct(null)}><div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedProduct(null)} aria-label="Cerrar"><X size={28} strokeWidth={1.5} /></button><ProductCarousel key={selectedProduct.id} product={selectedProduct} /><div className="modal-content"><span className="product-category">{selectedProduct.category}</span><h2 id="product-title">{selectedProduct.name}</h2><p>{selectedProduct.description}</p><div className="modal-rule" /><div className="detail-list">{selectedProduct.details.map((detail) => <span key={detail}><Check size={14} /> {detail}</span>)}</div><div className="modal-meta"><div><small>Talles</small><strong>{selectedProduct.sizes.join(' · ')}</strong></div><div><small>Colores</small><strong>{selectedProduct.colors.join(' · ')}</strong></div></div><button className="button button-dark modal-button" onClick={() => openContact(selectedProduct)}>Consultar este producto <PhoneCall size={16} /></button></div></div></div>}
 
