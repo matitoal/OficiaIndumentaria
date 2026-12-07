@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
+  ChevronLeft,
   ChevronRight,
   Menu,
   MessageCircle,
@@ -169,6 +170,52 @@ function ProductArtwork({ product }: { product: Product }) {
   );
 }
 
+function ProductCarousel({ product }: { product: Product }) {
+  const images = getProductImages(product);
+  const [index, setIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+
+  if (images.length === 0) {
+    return <div className="modal-visual"><ProductArtwork product={product} /></div>;
+  }
+
+  const go = (step: number) => setIndex((current) => (current + step + images.length) % images.length);
+
+  const handleTouchEnd = (clientX: number) => {
+    if (touchStart === null) return;
+    const delta = clientX - touchStart;
+    if (Math.abs(delta) > 40) go(delta < 0 ? 1 : -1);
+    setTouchStart(null);
+  };
+
+  return (
+    <div
+      className="modal-visual carousel"
+      onTouchStart={(event) => setTouchStart(event.touches[0].clientX)}
+      onTouchEnd={(event) => handleTouchEnd(event.changedTouches[0].clientX)}
+    >
+      <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
+        {images.map((image, i) => (
+          <div className="carousel-slide" key={image}>
+            <img src={image} alt={`${product.name} ${i + 1}`} draggable={false} />
+          </div>
+        ))}
+      </div>
+      {images.length > 1 && (
+        <>
+          <button className="carousel-arrow prev" onClick={() => go(-1)} aria-label="Foto anterior"><ChevronLeft size={20} /></button>
+          <button className="carousel-arrow next" onClick={() => go(1)} aria-label="Foto siguiente"><ChevronRight size={20} /></button>
+          <div className="carousel-dots">
+            {images.map((image, i) => (
+              <button key={image} className={i === index ? 'carousel-dot active' : 'carousel-dot'} onClick={() => setIndex(i)} aria-label={`Ver foto ${i + 1}`} />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function App() {
   const [products, setProducts] = useState<Product[]>(fallbackProducts);
   const [isLoading, setIsLoading] = useState(Boolean(supabase));
@@ -271,7 +318,7 @@ function App() {
           <div className="section-heading"><div><span className="section-label">Catálogo</span><h2>Productos</h2></div><p>Elegí un producto para ver sus colores y detalles.</p></div>
           <div className="catalog-toolbar"><div className="category-tabs">{categories.map((category) => <button key={category} className={activeCategory === category ? 'category-tab active' : 'category-tab'} onClick={() => setActiveCategory(category)}>{category}</button>)}</div><label className="search-box"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar producto o color" aria-label="Buscar producto o color" /></label></div>
 
-          {isLoading ? <div className="catalog-empty"><SlidersHorizontal size={22} /><p>Preparando los productos...</p></div> : visibleProducts.length > 0 ? <div className="product-grid">{visibleProducts.map((product) => <article className="product-card" key={product.id}><button className="product-image-wrap" onClick={() => setSelectedProduct(product)} aria-label={`Ver ${product.name}`}>{product.badge && <span className="product-badge">{product.badge}</span>}<ProductArtwork product={product} /></button><div className="product-info"><span className="product-category">{product.category}</span><h3>{product.name}</h3><p>{product.description}</p><span className="product-colors">{product.colors.join(' · ')}</span><div className="product-actions"><button className="product-link" onClick={() => setSelectedProduct(product)}>Más información <ChevronRight size={14} /></button><button className="product-consult" onClick={() => openContact(product)}>Consultar</button></div></div></article>)}</div> : <div className="catalog-empty"><Search size={22} /><p>No encontramos productos con esa búsqueda.</p><button onClick={() => { setSearch(''); setActiveCategory('Todos'); }}>Ver todos</button></div>}
+          {isLoading ? <div className="catalog-empty"><SlidersHorizontal size={22} /><p>Preparando los productos...</p></div> : visibleProducts.length > 0 ? <div className="product-grid">{visibleProducts.map((product) => <article className="product-card" key={product.id} onClick={() => setSelectedProduct(product)}><button className="product-image-wrap" aria-label={`Ver ${product.name}`}>{product.badge && <span className="product-badge">{product.badge}</span>}<ProductArtwork product={product} /></button><div className="product-info"><span className="product-category">{product.category}</span><h3>{product.name}</h3><p>{product.description}</p><span className="product-colors">{product.colors.join(' · ')}</span><div className="product-actions"><button className="product-link">Más información <ChevronRight size={14} /></button><button className="product-consult" onClick={(event) => { event.stopPropagation(); openContact(product); }}>Consultar</button></div></div></article>)}</div> : <div className="catalog-empty"><Search size={22} /><p>No encontramos productos con esa búsqueda.</p><button onClick={() => { setSearch(''); setActiveCategory('Todos'); }}>Ver todos</button></div>}
           <div className="catalog-footer"><span><Sparkles size={14} /> Colección disponible</span><span>{visibleProducts.length} productos</span></div>
         </section>
 
@@ -282,7 +329,7 @@ function App() {
 
       <footer className="site-footer section-pad"><div className="footer-brand"><img src="/images/Emblema_vintage_OFICIA_en_verde_oliva.png" alt="OFICIA" /><div><strong>OFICIA</strong><span>Indumentaria profesional</span></div></div><span className="footer-phone">{phoneNumber}</span><a className="footer-top" href="#inicio" aria-label="Volver arriba"><ArrowUpRight size={16} /></a></footer>
 
-      {selectedProduct && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedProduct(null)}><div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedProduct(null)} aria-label="Cerrar"><X size={19} /></button><div className={getProductImages(selectedProduct).length > 1 ? 'modal-visual modal-gallery' : 'modal-visual'}>{getProductImages(selectedProduct).length > 1 ? getProductImages(selectedProduct).map((image, index) => <img key={image} src={image} alt={`${selectedProduct.name} ${index + 1}`} className="product-image" />) : <ProductArtwork product={selectedProduct} />}</div><div className="modal-content"><span className="product-category">{selectedProduct.category}</span><h2 id="product-title">{selectedProduct.name}</h2><p>{selectedProduct.description}</p><div className="modal-rule" /><div className="detail-list">{selectedProduct.details.map((detail) => <span key={detail}><Check size={14} /> {detail}</span>)}</div><div className="modal-meta"><div><small>Talles</small><strong>{selectedProduct.sizes.join(' · ')}</strong></div><div><small>Colores</small><strong>{selectedProduct.colors.join(' · ')}</strong></div></div><button className="button button-dark modal-button" onClick={() => openContact(selectedProduct)}>Consultar este producto <PhoneCall size={16} /></button></div></div></div>}
+      {selectedProduct && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedProduct(null)}><div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedProduct(null)} aria-label="Cerrar"><X size={19} /></button><ProductCarousel key={selectedProduct.id} product={selectedProduct} /><div className="modal-content"><span className="product-category">{selectedProduct.category}</span><h2 id="product-title">{selectedProduct.name}</h2><p>{selectedProduct.description}</p><div className="modal-rule" /><div className="detail-list">{selectedProduct.details.map((detail) => <span key={detail}><Check size={14} /> {detail}</span>)}</div><div className="modal-meta"><div><small>Talles</small><strong>{selectedProduct.sizes.join(' · ')}</strong></div><div><small>Colores</small><strong>{selectedProduct.colors.join(' · ')}</strong></div></div><button className="button button-dark modal-button" onClick={() => openContact(selectedProduct)}>Consultar este producto <PhoneCall size={16} /></button></div></div></div>}
 
       {contactOpen && <div className="modal-backdrop" role="presentation" onClick={() => setContactOpen(false)}><div className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setContactOpen(false)} aria-label="Cerrar"><X size={19} /></button><PhoneCall className="contact-modal-icon" size={27} /><span className="section-label">Contacto directo</span><h2 id="contact-title">Hablemos de tu pedido.</h2>{contactProduct && <p className="contact-selected">Producto: <strong>{contactProduct.name}</strong></p>}<p className="contact-modal-text">Llamanos o escribinos para consultar talles, colores, precios y disponibilidad.</p><a className="contact-option" href={phoneHref}><PhoneCall size={19} /><span><small>Teléfono</small><strong>{phoneNumber}</strong></span><ArrowUpRight size={16} /></a><a className="contact-option whatsapp" href={getWhatsappHref(contactProduct)} target="_blank" rel="noreferrer"><MessageCircle size={19} /><span><small>WhatsApp</small><strong>Escribir ahora</strong></span><ArrowUpRight size={16} /></a></div></div>}
     </div>
