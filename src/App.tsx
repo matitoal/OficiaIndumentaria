@@ -13,6 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { createPortal } from 'react-dom';
 import { supabase } from '@/lib/supabase';
 
 type Product = {
@@ -174,6 +175,7 @@ function ProductCarousel({ product }: { product: Product }) {
   const images = getProductImages(product);
   const [index, setIndex] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [zoomed, setZoomed] = useState(false);
 
   if (images.length === 0) {
     return <div className="modal-visual"><ProductArtwork product={product} /></div>;
@@ -197,7 +199,7 @@ function ProductCarousel({ product }: { product: Product }) {
       <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
         {images.map((image, i) => (
           <div className="carousel-slide" key={image}>
-            <img src={image} alt={`${product.name} ${i + 1}`} draggable={false} />
+            <img src={image} alt={`${product.name} ${i + 1}`} draggable={false} onClick={() => setZoomed(true)} />
           </div>
         ))}
       </div>
@@ -212,6 +214,25 @@ function ProductCarousel({ product }: { product: Product }) {
           </div>
         </>
       )}
+      {zoomed && createPortal(
+        <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setZoomed(false)}>
+          <button className="modal-close" onClick={() => setZoomed(false)} aria-label="Cerrar foto"><X size={28} strokeWidth={1.5} /></button>
+          <img
+            src={images[index]}
+            alt={`${product.name} ${index + 1}`}
+            onClick={(event) => event.stopPropagation()}
+            onTouchStart={(event) => setTouchStart(event.touches[0].clientX)}
+            onTouchEnd={(event) => handleTouchEnd(event.changedTouches[0].clientX)}
+          />
+          {images.length > 1 && (
+            <>
+              <button className="carousel-arrow prev" onClick={(event) => { event.stopPropagation(); go(-1); }} aria-label="Foto anterior"><ChevronLeft size={20} /></button>
+              <button className="carousel-arrow next" onClick={(event) => { event.stopPropagation(); go(1); }} aria-label="Foto siguiente"><ChevronRight size={20} /></button>
+            </>
+          )}
+        </div>,
+        document.body,
+      )}
     </div>
   );
 }
@@ -225,6 +246,11 @@ function App() {
   const [contactProduct, setContactProduct] = useState<Product | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = selectedProduct || contactOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [selectedProduct, contactOpen]);
 
   useEffect(() => {
     async function loadProducts() {
@@ -329,9 +355,9 @@ function App() {
 
       <footer className="site-footer section-pad"><div className="footer-brand"><img src="/images/Emblema_vintage_OFICIA_en_verde_oliva.png" alt="OFICIA" /><div><strong>OFICIA</strong><span>Indumentaria profesional</span></div></div><span className="footer-phone">{phoneNumber}</span><a className="footer-top" href="#inicio" aria-label="Volver arriba"><ArrowUpRight size={16} /></a></footer>
 
-      {selectedProduct && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedProduct(null)}><div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedProduct(null)} aria-label="Cerrar"><X size={19} /></button><ProductCarousel key={selectedProduct.id} product={selectedProduct} /><div className="modal-content"><span className="product-category">{selectedProduct.category}</span><h2 id="product-title">{selectedProduct.name}</h2><p>{selectedProduct.description}</p><div className="modal-rule" /><div className="detail-list">{selectedProduct.details.map((detail) => <span key={detail}><Check size={14} /> {detail}</span>)}</div><div className="modal-meta"><div><small>Talles</small><strong>{selectedProduct.sizes.join(' · ')}</strong></div><div><small>Colores</small><strong>{selectedProduct.colors.join(' · ')}</strong></div></div><button className="button button-dark modal-button" onClick={() => openContact(selectedProduct)}>Consultar este producto <PhoneCall size={16} /></button></div></div></div>}
+      {selectedProduct && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedProduct(null)}><div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedProduct(null)} aria-label="Cerrar"><X size={28} strokeWidth={1.5} /></button><ProductCarousel key={selectedProduct.id} product={selectedProduct} /><div className="modal-content"><span className="product-category">{selectedProduct.category}</span><h2 id="product-title">{selectedProduct.name}</h2><p>{selectedProduct.description}</p><div className="modal-rule" /><div className="detail-list">{selectedProduct.details.map((detail) => <span key={detail}><Check size={14} /> {detail}</span>)}</div><div className="modal-meta"><div><small>Talles</small><strong>{selectedProduct.sizes.join(' · ')}</strong></div><div><small>Colores</small><strong>{selectedProduct.colors.join(' · ')}</strong></div></div><button className="button button-dark modal-button" onClick={() => openContact(selectedProduct)}>Consultar este producto <PhoneCall size={16} /></button></div></div></div>}
 
-      {contactOpen && <div className="modal-backdrop" role="presentation" onClick={() => setContactOpen(false)}><div className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setContactOpen(false)} aria-label="Cerrar"><X size={19} /></button><PhoneCall className="contact-modal-icon" size={27} /><span className="section-label">Contacto directo</span><h2 id="contact-title">Hablemos de tu pedido.</h2>{contactProduct && <p className="contact-selected">Producto: <strong>{contactProduct.name}</strong></p>}<p className="contact-modal-text">Llamanos o escribinos para consultar talles, colores, precios y disponibilidad.</p><a className="contact-option" href={phoneHref}><PhoneCall size={19} /><span><small>Teléfono</small><strong>{phoneNumber}</strong></span><ArrowUpRight size={16} /></a><a className="contact-option whatsapp" href={getWhatsappHref(contactProduct)} target="_blank" rel="noreferrer"><MessageCircle size={19} /><span><small>WhatsApp</small><strong>Escribir ahora</strong></span><ArrowUpRight size={16} /></a></div></div>}
+      {contactOpen && <div className="modal-backdrop" role="presentation" onClick={() => setContactOpen(false)}><div className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setContactOpen(false)} aria-label="Cerrar"><X size={28} strokeWidth={1.5} /></button><PhoneCall className="contact-modal-icon" size={27} /><span className="section-label">Contacto directo</span><h2 id="contact-title">Hablemos de tu pedido.</h2>{contactProduct && <p className="contact-selected">Producto: <strong>{contactProduct.name}</strong></p>}<p className="contact-modal-text">Llamanos o escribinos para consultar talles, colores, precios y disponibilidad.</p><a className="contact-option" href={phoneHref}><PhoneCall size={19} /><span><small>Teléfono</small><strong>{phoneNumber}</strong></span><ArrowUpRight size={16} /></a><a className="contact-option whatsapp" href={getWhatsappHref(contactProduct)} target="_blank" rel="noreferrer"><MessageCircle size={19} /><span><small>WhatsApp</small><strong>Escribir ahora</strong></span><ArrowUpRight size={16} /></a></div></div>}
     </div>
   );
 }
