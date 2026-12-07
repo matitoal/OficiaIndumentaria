@@ -1,0 +1,12 @@
+{
+  "name": "OFICIA — Indumentaria profesional",
+  "short_name": "OFICIA",
+  "lang": "es",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbfaf6",
+  "theme_color": "#1d2418",
+  "icons": [
+    { "src": "/images/Emblema_vintage_OFICIA_en_verde_oliva.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}
