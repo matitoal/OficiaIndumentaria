@@ -335,9 +335,9 @@ function App() {
             <span className="section-label">OFICIA · Ropa de trabajo</span>
             <h1>Indumentaria para tu <em>equipo.</em></h1>
             <p>Remeras, buzos, camperas, delantales, pantalones y accesorios para carnicerías, panaderías y comercios.</p>
-            <div className="intro-actions"><button className="button button-dark" onClick={() => scrollTo('coleccion')}>Ver productos <ArrowUpRight size={16} /></button><button className="link-button" onClick={() => openContact()}>Consultar <PhoneCall size={16} /></button></div>
+            <div className="intro-actions"><button className="button button-dark" onClick={() => scrollTo('coleccion')}>Ver productos <ArrowUpRight size={16} /></button></div>
           </div>
-          <aside className="intro-info"><div className="intro-info-logo"><img src="/images/Emblema_vintage_OFICIA_en_verde_oliva.png" alt="OFICIA" /></div><div><strong>Atención directa</strong><p>Consultá talles, colores, precios y disponibilidad.</p></div><a href={phoneHref}><PhoneCall size={17} /> {phoneNumber}</a></aside>
+          <aside className="intro-info"><div className="intro-info-logo"><img src="/images/Emblema_vintage_OFICIA_en_verde_oliva.png" alt="OFICIA" /></div><div><strong>Atención directa</strong><p>Consultá talles, colores, precios y disponibilidad.</p></div><button className="button button-green" onClick={() => openContact()}><PhoneCall size={16} /> Consultar</button></aside>
         </section>
 
         <section className="catalog section-pad" id="coleccion">
