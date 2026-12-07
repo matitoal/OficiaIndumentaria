@@ -77,7 +77,7 @@ h1 em, h2 em { color: var(--olive-700); font-style: italic; }
 .search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink-950); font-size: 11px; }
 .search-box input::placeholder { color: #999e94; }
 .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 17px; margin-top: 28px; }
-.product-card { min-width: 0; cursor: pointer; border: 1.5px solid var(--green-900); background: var(--sand-50); transition: box-shadow .2s ease, transform .2s ease; }
+.product-card { min-width: 0; display: flex; flex-direction: column; cursor: pointer; border: 1.5px solid var(--green-900); background: var(--sand-50); transition: box-shadow .2s ease, transform .2s ease; }
 .product-card:hover { box-shadow: 0 6px 18px rgba(32, 39, 28, .14); transform: translateY(-2px); }
 .product-image-wrap { width: 100%; position: relative; padding: 0; border: 0; background: transparent; overflow: hidden; text-align: left; }
 .product-image-wrap:hover .product-placeholder { background: var(--olive-100); }
@@ -86,12 +86,12 @@ h1 em, h2 em { color: var(--olive-700); font-style: italic; }
 .product-placeholder span { color: #7d8476; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .product-image { object-fit: cover; }
 .product-badge { position: absolute; top: 10px; left: 10px; padding: 6px 8px; background: var(--sand-50); color: var(--ink-950); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; z-index: 1; }
-.product-info { padding: 13px 14px 14px; }
+.product-info { flex: 1; display: flex; flex-direction: column; padding: 13px 14px 14px; }
 .product-category { color: var(--olive-700); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .product-info h3 { margin-top: 6px; font-size: 22px; line-height: 1.1; }
 .product-info p { min-height: 40px; margin-top: 8px; color: #757b70; font-size: 13px; line-height: 1.5; }
 .product-colors { display: block; min-height: 34px; margin-top: 9px; color: var(--olive-700); font-size: 12px; line-height: 1.4; }
-.product-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; }
+.product-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 13px; }
 .product-link, .product-consult { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: transparent; font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .product-link { color: var(--ink-950); font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
 .product-consult { justify-content: center; padding: 9px 12px; background: var(--green-900); color: var(--sand-50); font-size: 10px; white-space: nowrap; transition: background .2s ease; }
@@ -137,7 +137,7 @@ h1 em, h2 em { color: var(--olive-700); font-style: italic; }
 .carousel-track { position: absolute; inset: 0; display: flex; transition: transform .3s ease; }
 .carousel-slide { flex: 0 0 100%; height: 100%; min-width: 0; }
 .carousel-slide img { width: 100%; height: 100%; display: block; object-fit: cover; user-select: none; }
-.carousel-arrow { position: absolute; top: 50%; width: 34px; height: 34px; display: grid; place-items: center; margin-top: -17px; border: 0; border-radius: 50%; background: rgba(251, 250, 246, .9); color: var(--ink-950); z-index: 1; }
+.carousel-arrow { position: absolute; top: 50%; width: 40px; height: 40px; display: grid; place-items: center; margin-top: -20px; border: 0; border-radius: 50%; background: var(--green-900); color: #fff; z-index: 1; }
 .carousel-arrow.prev { left: 10px; }
 .carousel-arrow.next { right: 10px; }
 .carousel-dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; z-index: 1; }
@@ -178,8 +178,7 @@ h1 em, h2 em { color: var(--olive-700); font-style: italic; }
 }
 
 @media (max-width: 680px) {
-  .topline { justify-content: center; }
-  .topline span:first-child { display: none; }
+  .topline { padding: 0 14px; font-size: 9px; letter-spacing: .06em; white-space: nowrap; }
   .site-header { height: 69px; }
   .main-nav { display: none; position: absolute; top: 69px; left: 0; right: 0; z-index: 4; flex-direction: column; align-items: flex-start; gap: 15px; margin: 0; padding: 17px 22px 20px; border-bottom: 1px solid var(--line); background: var(--sand-50); }
   .main-nav.is-open { display: flex; }
