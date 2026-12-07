@@ -252,6 +252,22 @@ function App() {
     return () => { document.body.style.overflow = ''; };
   }, [selectedProduct, contactOpen]);
 
+  // El botón "atrás" del navegador cierra el modal en vez de salir de la página.
+  const modalOpen = Boolean(selectedProduct) || contactOpen;
+  useEffect(() => {
+    if (!modalOpen) return;
+    window.history.pushState({ modal: true }, '');
+    const onPop = () => {
+      setSelectedProduct(null);
+      setContactOpen(false);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      if (window.history.state?.modal) window.history.back();
+    };
+  }, [modalOpen]);
+
   useEffect(() => {
     async function loadProducts() {
       if (!supabase) return;
