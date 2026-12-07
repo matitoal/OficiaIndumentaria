@@ -13,11 +13,13 @@ export function normalizeText(value: string): string {
   return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
-// Los productos sin datos reales cargan "Consultar" en Supabase: se muestra de forma más prolija.
+// Solo es "consultar" cuando el valor es exactamente "Consultar" (o no hay datos).
+// Textos como "Múltiples colores a consultar" se respetan y se muestran completos.
 export function isConsult(values: string[]): boolean {
-  return values.length === 0 || values.every((value) => /consultar/i.test(value));
+  return values.length === 0 || values.every((value) => /^\s*consultar\s*$/i.test(value));
 }
 
 export function formatList(values: string[]): string {
-  return isConsult(values) ? 'A consultar' : values.join(' · ');
+  if (isConsult(values)) return 'Según pedido';
+  return values.map((value) => value.replace(/a consultar/gi, 'según pedido')).join(' · ');
 }
