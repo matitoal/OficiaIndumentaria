@@ -152,7 +152,7 @@ function App() {
             <span className="section-label">OFICIA · Ropa de trabajo</span>
             <h1>Indumentaria para tu <em>equipo.</em></h1>
             <p>Remeras, buzos, camperas, delantales, pantalones y accesorios para carnicerías, panaderías y comercios.</p>
-            <div className="intro-actions"><button className="button button-dark" onClick={() => scrollTo('coleccion')}>Ver productos <ArrowUpRight size={16} /></button></div>
+            <div className="intro-actions"><button className="button button-dark" onClick={() => scrollTo('coleccion')}>Ver productos <ArrowUpRight size={16} /></button><button className="link-button" onClick={() => scrollTo('nosotros')}>Nosotros y personalización</button></div>
           </div>
           <aside className="intro-info">
             <div className="intro-info-logo"><img src="/images/Emblema_vintage_OFICIA_en_verde_oliva.png" alt="OFICIA" width={46} height={46} /></div>
@@ -186,7 +186,15 @@ function App() {
           {!isLoading && <div className="catalog-footer"><span aria-live="polite">{visibleProducts.length} {visibleProducts.length === 1 ? 'producto' : 'productos'}</span></div>}
         </section>
 
-        <section className="about-strip section-pad"><div><span className="section-label">Sobre OFICIA</span><h2>Ropa simple para trabajar cómodo.</h2></div><p>Somos un emprendimiento familiar de indumentaria profesional. Consultanos y te ayudamos a elegir lo que necesitás para tu equipo.</p></section>
+        <section className="about-strip section-pad" id="nosotros"><div><span className="section-label">Sobre OFICIA</span><h2>Ropa simple para trabajar cómodo.</h2></div><p>Somos un emprendimiento familiar de indumentaria profesional. Consultanos y te ayudamos a elegir lo que necesitás para tu equipo.</p></section>
+
+        <section className="logo-strip section-pad">
+          <div><span className="section-label">Personalización</span><h2>Tu logo en cada prenda.</h2></div>
+          <div className="logo-strip-copy">
+            <p>Podemos colocar el logotipo de tu empresa en remeras, buzos, camperas, delantales y más, para que tu equipo se vea unificado y profesional.</p>
+            <button className="button button-dark" onClick={() => openContact()}>Consultar por mi logo <ArrowUpRight size={16} /></button>
+          </div>
+        </section>
 
         <section className="contact-section section-pad" id="contacto">
           <div className="contact-card">

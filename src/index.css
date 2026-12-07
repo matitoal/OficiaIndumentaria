@@ -106,6 +106,12 @@ h1 em, h2 em { color: var(--olive-700); font-style: italic; }
 .about-strip h2 { max-width: 470px; margin-top: 12px; font-size: clamp(32px, 4vw, 51px); }
 .about-strip > p { max-width: 440px; color: #5c6256; font-size: 13px; line-height: 1.7; }
 
+.logo-strip { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding-top: 53px; padding-bottom: 53px; }
+.logo-strip h2 { max-width: 470px; margin-top: 12px; font-size: clamp(32px, 4vw, 51px); }
+.logo-strip-copy { max-width: 440px; }
+.logo-strip-copy p { color: #5c6256; font-size: 13px; line-height: 1.7; }
+.logo-strip-copy .button { margin-top: 18px; }
+
 .contact-section { padding-top: 76px; padding-bottom: 76px; }
 .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 45px; padding: 38px clamp(24px, 5vw, 62px); background: var(--olive-100); }
 .contact-card h2 { margin-top: 13px; font-size: clamp(35px, 4.4vw, 58px); }
@@ -205,6 +211,8 @@ h1 em, h2 em { color: var(--olive-700); font-style: italic; }
   .catalog-footer { line-height: 2; }
   .about-strip { display: block; padding-top: 40px; padding-bottom: 40px; }
   .about-strip > p { margin-top: 16px; }
+  .logo-strip { display: block; padding-top: 40px; padding-bottom: 40px; }
+  .logo-strip-copy { margin-top: 16px; }
   .contact-section { padding-top: 58px; padding-bottom: 58px; }
   .contact-card { display: block; padding: 30px 23px 32px; }
   .contact-action { min-width: 0; margin-top: 24px; }
